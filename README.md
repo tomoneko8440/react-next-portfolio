@@ -73,7 +73,7 @@ https://tomoneko8440.github.io/react-next-portfolio/
 
 ## 内容の変更
 
-- 作品と記事: microCMSの管理画面（サイトへの反映には再デプロイが必要。GitHubのActionsタブから「Deploy to GitHub Pages」を手動実行）
+- 作品と記事: microCMSの管理画面（公開・更新するとWebhookで自動的に再デプロイされる。手動ならGitHubのActionsタブから「Deploy to GitHub Pages」を実行）
 - プロフィール、サイト名、メインカラー: [data/site.ts](data/site.ts)
 
 ## microCMSのAPI設定

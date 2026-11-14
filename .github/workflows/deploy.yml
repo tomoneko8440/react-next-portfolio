@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # microCMSで記事を公開・更新・削除したときにWebhookから呼ばれる
+  repository_dispatch:
+    types: [update_microcms]
 
 permissions:
   contents: read
