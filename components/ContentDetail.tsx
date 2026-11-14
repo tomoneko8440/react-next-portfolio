@@ -42,7 +42,7 @@ export default function ContentDetail({
       {/* 本文は自分で管理するmicroCMSのリッチエディタのHTML */}
       <div
         className={styles.richText}
-        dangerouslySetInnerHTML={{ __html: content.content }}
+        dangerouslySetInnerHTML={{ __html: content.content ?? "" }}
       />
       {externalUrl && (
         <p>

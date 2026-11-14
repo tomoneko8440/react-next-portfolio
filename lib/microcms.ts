@@ -12,7 +12,7 @@ type Content = MicroCMSListContent & {
   description?: string;
   eyecatch?: MicroCMSImage;
   eyecatchAlt?: string;
-  content: string;
+  content?: string;
 };
 
 export type Work = Content & { url?: string };
@@ -71,7 +71,8 @@ export function getDescription({ description, content }: Content) {
   if (description) {
     return description;
   }
-  const text = content
+  // 本文も未設定（空のフィールドはAPIから省かれる）なら空文字にする
+  const text = (content ?? "")
     .replace(/<[^>]+>/g, "")
     .replace(/&nbsp;/g, " ")
     .trim();
