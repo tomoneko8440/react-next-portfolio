@@ -76,6 +76,24 @@ https://tomoneko8440.github.io/react-next-portfolio/
 - 作品と記事: microCMSの管理画面（公開・更新するとWebhookで自動的に再デプロイされる。手動ならGitHubのActionsタブから「Deploy to GitHub Pages」を実行）
 - プロフィール、サイト名、メインカラー: [data/site.ts](data/site.ts)
 
+### microCMS更新時の自動デプロイ設定
+
+microCMSのWebhookに次の内容を登録すると、記事や作品の公開・更新・削除時にGitHub Actionsが実行されます。
+
+1. GitHubで、Actionsの実行権限を持つFine-grained Personal Access Tokenを作成する
+   - 対象リポジトリ: `react-next-portfolio`
+   - Repository permissions: `Contents` を `Read and write`
+2. microCMS管理画面の「API設定」からWebhookを追加する
+   - URL: `https://api.github.com/repos/tomoneko8440/react-next-portfolio/dispatches`
+   - メソッド: `POST`
+   - `Authorization`: `Bearer YOUR_GITHUB_TOKEN`
+   - `Accept`: `application/vnd.github+json`
+   - `Content-Type`: `application/json`
+   - リクエストボディ: `{"event_type":"update_microcms"}`
+3. GitHub Actionsの `Deploy to GitHub Pages` が `repository_dispatch` を受け取れることを確認する
+
+GitHubトークンはソースコードやREADMEに記載せず、Webhookのヘッダーに直接設定してください。トークンを再発行した場合は、microCMS側のWebhook設定も更新します。
+
 ## microCMSのAPI設定
 
 `works` と `blogs` の2つをリスト形式で作成します。
