@@ -16,6 +16,11 @@ export default async function WorksPage() {
 
   return (
     <>
+      <div className={styles.heroBg} aria-hidden="true">
+        <span />
+        <span />
+        <span />
+      </div>
       <div className={styles.pageHeader}>
         <h1 className={styles.pageTitle}>{site.labels.works.title}</h1>
         <p className={styles.muted}>{site.labels.works.description}</p>
