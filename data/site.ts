@@ -164,7 +164,7 @@ export const site: Site = {
   contact: {
     message: "お仕事のご相談やご連絡は、こちらからお願いします。",
     links: [
-      { label: "メール", url: "mailto:exsample@example.com" },
+      { label: "メール", url: "mailto:ktc26a31e0010@edu.kyoto-tech.ac.jp" },
       { label: "GitHub", url: "https://github.com/tomoneko8440" },
     ],
   },
