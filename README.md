@@ -106,3 +106,20 @@ GitHubトークンはソースコードやREADMEに記載せず、Webhookのヘ�
 | `eyecatchAlt` | テキストフィールド | いいえ | サムネイルの代替テキスト（未設定ならタイトル） |
 | `description` | テキストエリア | いいえ | 説明文（未設定なら本文の冒頭） |
 | `url` | テキストフィールド | いいえ | 作品のURL（`works` のみ） |
+
+## ダミー記事の作成
+
+表示確認用に、`blogs` と `works` へダミー記事をWrite APIで作成できます。
+
+1. microCMSの管理画面「権限管理 > APIキー」で、`blogs` と `works` に **POST** 権限を付けたキーを作成します（閲覧用キーとは分けます）。
+2. `.env.local` に `MICROCMS_WRITE_API_KEY` を追加します（`.env.local` はGitに含まれません）。
+3. 次のコマンドを実行します。
+
+```bash
+npm run seed                 # 各3件を公開で作成
+npm run seed -- --draft      # 下書きで作成
+npm run seed -- --count 5    # 件数を変更
+npm run seed -- --only works # 片方だけ作成
+```
+
+作成した記事のタイトルには「【ダミー】」が付きます。画像（`eyecatch`）は管理画面で設定してください。
