@@ -40,6 +40,19 @@ type Site = {
     };
     works: { title: string; description: string };
     blogs: { title: string; description: string };
+    list: {
+      searchLabel: string;
+      searchPlaceholder: string;
+      searchButton: string;
+      monthLabel: string;
+      allMonths: string;
+      clear: string;
+      resultCount: string;
+      noResults: string;
+      pagination: string;
+      prev: string;
+      next: string;
+    };
     common: {
       skipToContent: string;
       emptyList: string;
@@ -113,8 +126,22 @@ export const site: Site = {
       title: "ブログ一覧",
       description: "学んだことや制作の記録をまとめた記事です。",
     },
+    // 作品一覧・ブログ一覧の検索とページ送り（{total} {from} {to} は件数に置き換わります）
+    list: {
+      searchLabel: "キーワードで検索",
+      searchPlaceholder: "タイトルや本文の言葉",
+      searchButton: "検索",
+      monthLabel: "公開月",
+      allMonths: "すべての月",
+      clear: "条件をクリア",
+      resultCount: "{total}件中 {from}〜{to}件を表示",
+      noResults: "条件に一致するものはありません。",
+      pagination: "ページ送り",
+      prev: "← 前へ",
+      next: "次へ →",
+    },
     common: {
-      skipToContent: "本文へ移動",
+      skipToContent: "トップページへもどる",
       emptyList: "まだ公開されているものはありません。",
       backToWorks: "作品一覧へ戻る",
       backToBlogs: "ブログ一覧へ戻る",

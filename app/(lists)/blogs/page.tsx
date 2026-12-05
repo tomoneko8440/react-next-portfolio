@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import ContentList from "@/components/ContentList";
-import { getBlogs } from "@/lib/microcms";
+import ContentBrowser from "@/components/ContentBrowser";
+import { getAllBlogs, toListItem } from "@/lib/microcms";
 import { site } from "@/data/site";
 import styles from "@/app/site.module.css";
 
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 export default async function BlogsPage() {
-  const contents = await getBlogs();
+  const contents = await getAllBlogs();
 
   return (
     <>
@@ -25,7 +25,7 @@ export default async function BlogsPage() {
         <h1 className={styles.pageTitle}>{site.labels.blogs.title}</h1>
         <p className={styles.muted}>{site.labels.blogs.description}</p>
       </div>
-      <ContentList basePath="/blogs" contents={contents} headingLevel="h2" />
+      <ContentBrowser basePath="/blogs" items={contents.map(toListItem)} />
     </>
   );
 }

@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
+import ContactIcon from "@/components/ContactIcon";
 import { site } from "@/data/site";
 import styles from "../site.module.css";
 
@@ -87,7 +88,8 @@ export default function ProfilePage() {
           <ul className={styles.links}>
             {contact.links.map((link) => (
               <li key={link.url}>
-                <a href={link.url} className={styles.button}>
+                <a href={link.url} className={`${styles.button} ${styles.iconButton}`}>
+                  <ContactIcon url={link.url} />
                   {link.label}
                 </a>
               </li>

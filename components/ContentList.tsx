@@ -1,7 +1,6 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
-import { getDescription } from "@/lib/microcms";
-import type { Blog, Work } from "@/lib/microcms";
+import type { ListItem } from "@/lib/content";
 import { formatDate } from "@/lib/date";
 import { site } from "@/data/site";
 import Thumbnail from "./Thumbnail";
@@ -9,18 +8,21 @@ import styles from "@/app/site.module.css";
 
 type Props = {
   basePath: "/works" | "/blogs";
-  contents: (Work | Blog)[];
+  contents: ListItem[];
   // 見出しの階層を飛ばさないよう、置く場所に合わせて変える
   headingLevel?: "h2" | "h3";
+  // 0件のときに表示する文言
+  emptyMessage?: string;
 };
 
 export default function ContentList({
   basePath,
   contents,
   headingLevel: Heading = "h3",
+  emptyMessage = site.labels.common.emptyList,
 }: Props) {
   if (contents.length === 0) {
-    return <p className={styles.muted}>{site.labels.common.emptyList}</p>;
+    return <p className={styles.muted}>{emptyMessage}</p>;
   }
 
   return (
@@ -45,7 +47,7 @@ export default function ContentList({
             <div className={styles.cardBody}>
               <Heading className={styles.cardTitle}>{content.title}</Heading>
               <p className={styles.cardDescription}>
-                {getDescription(content)}
+                {content.description}
               </p>
               {content.publishedAt && (
                 <time className={styles.date} dateTime={content.publishedAt}>

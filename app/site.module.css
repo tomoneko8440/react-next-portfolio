@@ -803,6 +803,24 @@
   box-shadow: 0 8px 20px -8px color-mix(in srgb, var(--accent) 70%, transparent);
 }
 
+/* アイコン付きのボタン（プロフィールの連絡先） */
+.iconButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.linkIcon {
+  flex-shrink: 0;
+  width: 1.25em;
+  height: 1.25em;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.iconButton:hover .linkIcon {
+  transform: scale(1.12);
+}
+
 .button:active {
   transform: translateY(0);
   opacity: 0.85;
@@ -885,4 +903,149 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* ===== 一覧の検索・絞り込み・ページ送り（ContentBrowser.tsx） ===== */
+.browser {
+  scroll-margin-top: 96px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 220px;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.field:nth-child(2) {
+  flex: 0 1 200px;
+}
+
+.input {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--foreground);
+  font: inherit;
+  font-size: 1rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input:focus-visible {
+  outline: none;
+  border-color: var(--accent-text);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.searchRow {
+  display: flex;
+  gap: 8px;
+}
+
+.searchRow .input {
+  flex: 1;
+  min-width: 0;
+}
+
+.searchButton {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 8px 20px;
+  background: var(--accent-button);
+  border: 0;
+  border-radius: 8px;
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.searchButton:hover {
+  opacity: 0.85;
+}
+
+.clearButton {
+  min-height: 44px;
+  padding: 8px 16px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--foreground);
+  font: inherit;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.clearButton:hover {
+  border-color: var(--accent-text);
+  color: var(--accent-text);
+}
+
+.resultCount {
+  min-height: 1.8em;
+  margin-bottom: 16px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.pagination {
+  margin-top: 40px;
+}
+
+.pagination ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  list-style: none;
+}
+
+.pagination a,
+.pagination span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--foreground);
+  text-decoration: none;
+  transition: border-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.pagination a:hover {
+  border-color: var(--accent-text);
+  color: var(--accent-text);
+  transform: translateY(-2px);
+}
+
+.pagination a[aria-current="page"] {
+  background: var(--accent-button);
+  border-color: var(--accent-button);
+  color: #ffffff;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.pagination span[aria-disabled="true"] {
+  opacity: 0.4;
 }

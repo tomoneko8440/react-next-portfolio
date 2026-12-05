@@ -1,5 +1,8 @@
+import { cache } from "react";
 import { createClient, isMicroCMSRequestError } from "microcms-js-sdk";
 import type { MicroCMSImage, MicroCMSListContent } from "microcms-js-sdk";
+import { normalizeForSearch, stripHtml } from "./content";
+import type { ListItem } from "./content";
 
 const serviceDomain = process.env.MICROCMS_SERVICE_DOMAIN ?? "";
 const apiKey = process.env.MICROCMS_API_KEY ?? "";
@@ -29,6 +32,17 @@ async function getList<T>(endpoint: string, limit: number) {
     queries: { limit, orders: "-publishedAt", fields: LIST_FIELDS },
   });
   return contents;
+}
+
+// 一覧ページ用に、100件を超えても全件を取得する
+async function getAll<T>(endpoint: string) {
+  if (!client) {
+    return [];
+  }
+  return client.getAllContents<T>({
+    endpoint,
+    queries: { orders: "-publishedAt", fields: LIST_FIELDS },
+  });
 }
 
 async function getIds(endpoint: string) {
@@ -72,17 +86,33 @@ export function getDescription({ description, content }: Content) {
     return description;
   }
   // 本文も未設定（空のフィールドはAPIから省かれる）なら空文字にする
-  const text = (content ?? "")
-    .replace(/<[^>]+>/g, "")
-    .replace(/&nbsp;/g, " ")
-    .trim();
+  const text = stripHtml(content ?? "");
   return text.length > 80 ? `${text.slice(0, 80)}…` : text;
 }
 
+// カード表示と検索に必要な項目だけに絞る
+export function toListItem(item: Content): ListItem {
+  const description = getDescription(item);
+  return {
+    id: item.id,
+    title: item.title,
+    description,
+    eyecatch: item.eyecatch,
+    eyecatchAlt: item.eyecatchAlt,
+    publishedAt: item.publishedAt,
+    searchText: normalizeForSearch(
+      [item.title, description, stripHtml(item.content ?? "")].join(" "),
+    ),
+  };
+}
+
 export const getWorks = (limit = 100) => getList<Work>("works", limit);
-export const getWork = (id: string) => getDetail<Work>("works", id);
+export const getAllWorks = () => getAll<Work>("works");
+// generateMetadata とページ本体で同じ記事を2回取得しないよう、1回の描画の中で使い回す
+export const getWork = cache((id: string) => getDetail<Work>("works", id));
 export const getWorkIds = () => getIds("works");
 
 export const getBlogs = (limit = 100) => emptyIfMissing(getList<Blog>("blogs", limit));
-export const getBlog = (id: string) => getDetail<Blog>("blogs", id);
+export const getAllBlogs = () => emptyIfMissing(getAll<Blog>("blogs"));
+export const getBlog = cache((id: string) => getDetail<Blog>("blogs", id));
 export const getBlogIds = () => emptyIfMissing(getIds("blogs"));

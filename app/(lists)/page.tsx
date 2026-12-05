@@ -2,7 +2,7 @@ import Link from "next/link";
 import ContentList from "@/components/ContentList";
 import TypingName from "@/components/TypingName";
 import { site } from "@/data/site";
-import { getBlogs, getWorks } from "@/lib/microcms";
+import { getBlogs, getWorks, toListItem } from "@/lib/microcms";
 import styles from "@/app/site.module.css";
 
 export const revalidate = 60;
@@ -31,7 +31,7 @@ export default async function Home() {
           <h2 className={styles.heading}>{labels.home.worksHeading}</h2>
           <Link href="/works">{labels.home.worksLink}</Link>
         </div>
-        <ContentList basePath="/works" contents={works} />
+        <ContentList basePath="/works" contents={works.map(toListItem)} />
       </section>
 
       <section className={styles.section} data-reveal>
@@ -39,7 +39,7 @@ export default async function Home() {
           <h2 className={styles.heading}>{labels.home.blogsHeading}</h2>
           <Link href="/blogs">{labels.home.blogsLink}</Link>
         </div>
-        <ContentList basePath="/blogs" contents={blogs} />
+        <ContentList basePath="/blogs" contents={blogs.map(toListItem)} />
       </section>
     </>
   );
