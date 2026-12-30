@@ -358,6 +358,23 @@
   overflow-wrap: anywhere;
 }
 
+/* 名前の横のアイコン */
+.nameRow {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 3vw, 24px);
+}
+
+.nameIcon {
+  flex-shrink: 0;
+  width: clamp(56px, 14vw, 96px);
+  height: clamp(56px, 14vw, 96px);
+  object-fit: cover;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  animation: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
 .catchphrase {
   max-width: 36em;
   margin-bottom: 32px;

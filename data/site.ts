@@ -58,7 +58,7 @@ type Site = {
       reload: string;
     };
   };
-  hero: { name: string; role: string; catchphrase: string };
+  hero: { name: string; role: string; catchphrase: string; icon: string };
   about: string[];
   skills: { category: string; items: string[] }[];
   career: { period: string; title: string; description: string }[];
@@ -137,6 +137,10 @@ export const site: Site = {
     name: "藤居 知樹",
     role: "Webエンジニア",
     catchphrase: "Web開発の基礎を学んでいる学生です。将来はホワイトハッカーとして活躍することを目指しています。",
+    // 名前の横に表示するアイコン画像
+    // 画像を public フォルダに入れて、"/icon.png" のようにファイル名を書きます
+    // 「https://〜」で始まる画像のURLも使えます。"" にするとアイコンは非表示になります
+    icon: "",
   },
 
   // 自己紹介（1要素が1段落）

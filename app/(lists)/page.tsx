@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import ContentList from "@/components/ContentList";
 import TypingName from "@/components/TypingName";
@@ -6,6 +7,11 @@ import { getBlogs, getWorks } from "@/lib/microcms";
 import styles from "@/app/site.module.css";
 
 export const revalidate = 60;
+
+// public フォルダの画像はbasePathを付けないと公開先で表示されない
+function withBasePath(src: string) {
+  return src.startsWith("/") ? `${process.env.BASE_PATH ?? ""}${src}` : src;
+}
 
 export default async function Home() {
   const { hero, labels } = site;
@@ -21,7 +27,22 @@ export default async function Home() {
           <span />
         </div>
         <p className={styles.role}>{hero.role}</p>
-        <TypingName name={hero.name} />
+        {hero.icon ? (
+          <div className={styles.nameRow}>
+            {/* 名前は文字で伝わるので、読み上げでは画像を飛ばす */}
+            <Image
+              src={withBasePath(hero.icon)}
+              alt=""
+              width={160}
+              height={160}
+              priority
+              className={styles.nameIcon}
+            />
+            <TypingName name={hero.name} />
+          </div>
+        ) : (
+          <TypingName name={hero.name} />
+        )}
         <p className={styles.catchphrase}>{hero.catchphrase}</p>
         <Link href="/profile" className={styles.button}>{labels.home.profileButton}</Link>
       </section>
